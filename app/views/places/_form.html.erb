@@ -43,6 +43,18 @@
     </div>
   </div>
 
+  <div class="my-6">
+    <label class="block font-semibold mb-3 text-gray-800">Categories</label>
+    <div class="flex flex-wrap gap-4">
+      <%= form.collection_check_boxes(:category_ids, Category.all, :id, :name) do |b| %>
+        <div class="flex items-center bg-gray-50 border border-gray-200 rounded-lg px-4 py-2 hover:bg-gray-100 transition cursor-pointer">
+          <%= b.check_box class: "w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500 focus:ring-2 cursor-pointer" %>
+          <%= b.label class: "ml-2 text-sm font-medium text-gray-700 cursor-pointer w-full h-full select-none" %>
+        </div>
+      <% end %>
+    </div>
+  </div>
+
   <div class="inline-block mt-8 w-full sm:w-auto">
     <%= form.submit class: "w-full sm:w-auto rounded-lg py-3.5 px-8 bg-blue-600 text-white font-bold cursor-pointer hover:bg-blue-700 transition shadow-sm" %>
   </div>

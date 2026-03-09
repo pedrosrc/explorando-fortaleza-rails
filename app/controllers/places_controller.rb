@@ -49,6 +49,6 @@ class PlacesController < ApplicationController
     end
 
     def place_params
-      params.expect(place: [ :name, :description, :content, :address, :latitude, :longitude ])
+      params.expect(place: [ :name, :description, :content, :address, :latitude, :longitude, category_ids: [] ])
     end
 end
