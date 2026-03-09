@@ -1,0 +1,42 @@
+<p style="color: green"><%= notice %></p>
+
+<h1><%= @place.name %></h1>
+
+<div>
+  <p>
+    <strong>Name:</strong>
+    <%= @place.name %>
+  </p>
+
+  <p>
+    <strong>Description:</strong>
+    <%= @place.description %>
+  </p>
+
+  <p>
+    <strong>Content:</strong>
+    <%= @place.content %>
+  </p>
+
+  <p>
+    <strong>Address:</strong>
+    <%= @place.address %>
+  </p>
+
+  <p>
+    <strong>Latitude:</strong>
+    <%= @place.latitude %>
+  </p>
+
+  <p>
+    <strong>Longitude:</strong>
+    <%= @place.longitude %>
+  </p>
+</div>
+
+<div>
+  <%= link_to "Edit this place", edit_place_path(@place) %> |
+  <%= link_to "Back to places", places_path %>
+
+  <%= button_to "Destroy this place", @place, method: :delete %>
+</div>

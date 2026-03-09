@@ -1,0 +1,23 @@
+<h1>Places</h1>
+
+<div id="places">
+  <% @places.each do |place| %>
+    <div>
+      <p>
+        <strong>Name:</strong>
+        <%= place.name %>
+      </p>
+
+      <p>
+        <strong>Address:</strong>
+        <%= place.address %>
+      </p>
+
+      <p>
+        <%= link_to "Show this place", place %>
+      </p>
+    </div>
+  <% end %>
+</div>
+
+<%= link_to "New place", new_place_path %>
