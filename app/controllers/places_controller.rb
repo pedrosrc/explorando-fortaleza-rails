@@ -2,11 +2,7 @@ class PlacesController < ApplicationController
   before_action :set_place, only: %i[ show edit update destroy ]
 
   def index
-    @places = Place.paginate(page: params[:page], per_page: 10)
-    respond_to do |format|
-      format.html
-      format.json { render json: @places, status: :ok }
-    end
+    @places = Place.paginate(page: params[:page], per_page: 20)
   end
 
   def show
