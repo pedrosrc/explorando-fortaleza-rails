@@ -1,0 +1,13 @@
+<div class="mx-auto md:w-2/3 w-full">
+  <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-8 border-b border-gray-100 pb-4 gap-4">
+    <h1 class="font-bold text-3xl text-gray-900">Editing place</h1>
+    <div class="flex gap-3 w-full sm:w-auto">
+      <%= link_to "Show details", @place, class: "flex-1 sm:flex-none text-center rounded-lg py-2.5 px-5 bg-gray-100 text-gray-800 font-medium hover:bg-gray-200 transition" %>
+      <%= link_to "Back to list", places_path, class: "flex-1 sm:flex-none text-center rounded-lg py-2.5 px-5 bg-gray-100 text-gray-800 font-medium hover:bg-gray-200 transition" %>
+    </div>
+  </div>
+
+  <div class="border border-gray-200 rounded-xl p-8 bg-white shadow-sm">
+    <%= render "form", place: @place %>
+  </div>
+</div>

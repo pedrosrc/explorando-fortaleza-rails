@@ -1,4 +1,31 @@
 class ApplicationController < ActionController::Base
-  # Only allow modern browsers supporting webp images, web push, badges, import maps, CSS nesting, and CSS :has.
+  before_action :require_authentication
+  helper_method :current_user, :authenticated?
+
   allow_browser versions: :modern
+
+  private
+
+    def current_user
+      @current_user ||= User.find_by(id: session[:user_id]) if session[:user_id]
+    end
+
+    def authenticated?
+      current_user.present?
+    end
+
+    def require_authentication
+      unless authenticated?
+        redirect_to new_session_path, alert: "Você precisa fazer login para acessar esta página."
+      end
+    end
+
+    def start_new_session_for(user)
+      session[:user_id] = user.id
+    end
+
+    def terminate_session
+      session.delete(:user_id)
+      @current_user = nil
+    end
 end

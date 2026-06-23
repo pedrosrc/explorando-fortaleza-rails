@@ -1,0 +1,18 @@
+<header class="bg-indigo-600 shadow">
+  <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex justify-between h-16">
+      <div class="flex">
+        <div class="flex-shrink-0 flex items-center">
+          <%= link_to "CMS Explorando Fortaleza", root_path, class: "text-white font-bold text-xl" %>
+        </div>
+        <div class="ml-6 flex items-center space-x-4">
+          <%= link_to "Places", places_path, class: "text-white #{controller_name == 'places' ? 'bg-indigo-800' : 'hover:bg-indigo-500'} px-3 py-2 rounded-md text-sm font-medium" %>
+        </div>
+      </div>
+      <div class="flex items-center">
+        <span class="text-indigo-200 text-sm mr-4 hidden sm:block"><%= current_user.email %></span>
+        <%= button_to "Sair", destroy_session_path, method: :delete, class: "bg-indigo-700 hover:bg-indigo-500 text-white px-3 py-2 rounded-md text-sm font-medium" %>
+      </div>
+    </div>
+  </div>
+</header>
