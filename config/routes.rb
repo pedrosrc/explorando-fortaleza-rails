@@ -3,14 +3,17 @@ Rails.application.routes.draw do
 
   root "places#index"
 
-  resources :places
-  get  "login",  to: "sessions#new",     as: :new_session
-  post "login",  to: "sessions#create",  as: :session
+  # Fluxo público — apenas leitura
+  resources :places, only: [ :index, :show ]
+
+  # Sessão de admin
+  get    "login",  to: "sessions#new",     as: :new_session
+  post   "login",  to: "sessions#create",  as: :session
   delete "logout", to: "sessions#destroy", as: :destroy_session
 
-  namespace :api do
-    namespace :v1 do
-      resources :places, only: [ :index ]
-    end
+  # Painel administrativo — CRUD completo, protegido por autenticação
+  namespace :admin do
+    root "places#index"
+    resources :places
   end
 end

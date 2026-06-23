@@ -1,5 +1,4 @@
 class ApplicationController < ActionController::Base
-  before_action :require_authentication
   helper_method :current_user, :authenticated?
 
   allow_browser versions: :modern

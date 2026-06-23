@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title><%= content_for(:title) || "Admin — Explorando Fortaleza" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <%= yield :head %>
+
+    <link rel="icon" href="/icon.png" type="image/png">
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/icon.png">
+
+    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+
+  <body class="bg-gray-50 flex flex-col min-h-screen">
+    <header class="bg-indigo-600 shadow">
+      <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between h-16">
+          <div class="flex">
+            <div class="flex-shrink-0 flex items-center">
+              <%= link_to "CMS Explorando Fortaleza", admin_root_path, class: "text-white font-bold text-xl" %>
+            </div>
+            <div class="ml-6 flex items-center space-x-4">
+              <%= link_to "Places", admin_places_path,
+                    class: "text-white #{controller_name == 'places' ? 'bg-indigo-800' : 'hover:bg-indigo-500'} px-3 py-2 rounded-md text-sm font-medium" %>
+            </div>
+          </div>
+          <div class="flex items-center gap-4">
+            <span class="text-indigo-200 text-sm hidden sm:block"><%= current_user.email %></span>
+            <%= link_to "Ver site", root_path, target: "_blank",
+                  class: "text-indigo-200 hover:text-white text-sm hidden sm:block" %>
+            <%= button_to "Sair", destroy_session_path, method: :delete,
+                  class: "bg-indigo-700 hover:bg-indigo-500 text-white px-3 py-2 rounded-md text-sm font-medium cursor-pointer" %>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="container mx-auto mt-10 px-4 sm:px-6 lg:px-8 flex-grow">
+      <%= yield %>
+    </main>
+  </body>
+</html>
