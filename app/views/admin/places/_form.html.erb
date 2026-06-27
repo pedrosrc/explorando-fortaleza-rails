@@ -1,0 +1,59 @@
+<%= form_with(model: [:admin, place], class: "contents") do |form| %>
+  <% if place.errors.any? %>
+    <div id="error_explanation" class="bg-red-50 text-red-600 px-5 py-4 font-medium rounded-lg mb-8 border border-red-200">
+      <h2 class="text-lg font-bold mb-2"><%= pluralize(place.errors.count, "erro") %> impediram o salvamento:</h2>
+      <ul class="list-disc pl-5 mt-2 space-y-1">
+        <% place.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="my-6">
+    <%= form.label :name, "Nome", class: "block font-semibold mb-2 text-gray-800" %>
+    <%= form.text_field :name, class: "block shadow-sm rounded-lg border border-gray-300 outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 px-4 py-3 w-full transition bg-gray-50 focus:bg-white", placeholder: "Nome do lugar" %>
+  </div>
+
+  <div class="my-6">
+    <%= form.label :description, "Descrição", class: "block font-semibold mb-2 text-gray-800" %>
+    <%= form.text_field :description, class: "block shadow-sm rounded-lg border border-gray-300 outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 px-4 py-3 w-full transition bg-gray-50 focus:bg-white", placeholder: "Descrição curta" %>
+  </div>
+
+  <div class="my-6">
+    <%= form.label :content, "Conteúdo (Sobre)", class: "block font-semibold mb-2 text-gray-800" %>
+    <%= form.text_area :content, rows: 6, class: "block shadow-sm rounded-lg border border-gray-300 outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 px-4 py-3 w-full transition bg-gray-50 focus:bg-white", placeholder: "Descrição detalhada sobre o lugar..." %>
+  </div>
+
+  <div class="my-6">
+    <%= form.label :address, "Endereço", class: "block font-semibold mb-2 text-gray-800" %>
+    <%= form.text_field :address, class: "block shadow-sm rounded-lg border border-gray-300 outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 px-4 py-3 w-full transition bg-gray-50 focus:bg-white", placeholder: "Endereço completo" %>
+  </div>
+
+  <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 my-6">
+    <div>
+      <%= form.label :latitude, "Latitude", class: "block font-semibold mb-2 text-gray-800" %>
+      <%= form.text_field :latitude, class: "block shadow-sm rounded-lg border border-gray-300 outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 px-4 py-3 w-full transition bg-gray-50 focus:bg-white", placeholder: "ex: -3.71722" %>
+    </div>
+    <div>
+      <%= form.label :longitude, "Longitude", class: "block font-semibold mb-2 text-gray-800" %>
+      <%= form.text_field :longitude, class: "block shadow-sm rounded-lg border border-gray-300 outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 px-4 py-3 w-full transition bg-gray-50 focus:bg-white", placeholder: "ex: -38.5433" %>
+    </div>
+  </div>
+
+  <div class="my-6">
+    <label class="block font-semibold mb-3 text-gray-800">Categorias</label>
+    <div class="flex flex-wrap gap-4">
+      <%= form.collection_check_boxes(:category_ids, Category.all, :id, :name) do |b| %>
+        <div class="flex items-center bg-gray-50 border border-gray-200 rounded-lg px-4 py-2 hover:bg-gray-100 transition cursor-pointer">
+          <%= b.check_box class: "w-4 h-4 text-indigo-600 bg-gray-100 border-gray-300 rounded focus:ring-indigo-500 focus:ring-2 cursor-pointer" %>
+          <%= b.label class: "ml-2 text-sm font-medium text-gray-700 cursor-pointer w-full h-full select-none" %>
+        </div>
+      <% end %>
+    </div>
+  </div>
+
+  <div class="inline-block mt-8 w-full sm:w-auto">
+    <%= form.submit class: "w-full sm:w-auto rounded-lg py-3.5 px-8 bg-indigo-600 text-white font-bold cursor-pointer hover:bg-indigo-700 transition shadow-sm" %>
+  </div>
+<% end %>

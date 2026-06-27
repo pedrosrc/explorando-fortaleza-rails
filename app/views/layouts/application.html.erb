@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html>
   <head>
-    <title><%= content_for(:title) || "Explorando Fortaleza Rails" %></title>
+    <title><%= content_for(:title) || "Explorando Fortaleza" %></title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="mobile-web-app-capable" content="yes">
@@ -10,23 +10,29 @@
 
     <%= yield :head %>
 
-    <%# Enable PWA manifest for installable apps (make sure to enable in config/routes.rb too!) %>
-    <%#= tag.link rel: "manifest", href: pwa_manifest_path(format: :json) %>
-
     <link rel="icon" href="/icon.png" type="image/png">
     <link rel="icon" href="/icon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/icon.png">
 
-    <%# Includes all stylesheet files in app/assets/stylesheets %>
     <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
     <%= javascript_importmap_tags %>
   </head>
 
   <body class="bg-gray-50 flex flex-col min-h-screen">
-    <% if authenticated? %>
-      <%= render "layouts/header" %>
-    <% end %>
-    
+    <header class="bg-white border-b border-gray-200 shadow-sm">
+      <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center h-16">
+          <div class="flex-shrink-0">
+            <%= link_to "Explorando Fortaleza 🏖️", root_path, class: "text-gray-900 font-bold text-xl" %>
+          </div>
+          <nav class="flex items-center gap-4">
+            <%= link_to "Lugares", places_path,
+                  class: "text-gray-600 hover:text-gray-900 text-sm font-medium transition" %>
+          </nav>
+        </div>
+      </div>
+    </header>
+
     <main class="container mx-auto mt-10 px-4 sm:px-6 lg:px-8 flex-grow">
       <%= yield %>
     </main>
