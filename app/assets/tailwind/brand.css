@@ -1,0 +1,46 @@
+/* ============================================================
+   BRAND — Explorando Fortaleza
+   Cores de identidade da marca: Teal (#009889) e Azul Céu (#00A2CE).
+   Inclui variantes para background, texto e borda.
+   ============================================================ */
+
+/* --- Primária: Teal #009889 --- */
+
+/* Fundo teal — botões principais, ícones ativos */
+@utility bg-teal {
+  background-color: #009889;
+}
+
+/* Texto teal — títulos de destaque, links ativos */
+@utility text-teal {
+  color: #009889;
+}
+
+/* Borda teal */
+@utility border-teal {
+  border-color: #009889;
+}
+
+/* --- Secundária: Azul Céu #00A2CE --- */
+
+/* Fundo azul-céu — botões de ação secundária, elementos interativos */
+@utility bg-sky-blue {
+  background-color: #00A2CE;
+}
+
+/* Texto azul-céu — links e elementos de interação */
+@utility text-sky-blue {
+  color: #00A2CE;
+}
+
+/* Borda azul-céu */
+@utility border-sky-blue {
+  border-color: #00A2CE;
+}
+
+/* --- UI: Bordas e divisores #E2E8F0 --- */
+
+/* Borda cinza-claro — divisores e contornos de cards/inputs */
+@utility border-gray-light {
+  border-color: #E2E8F0;
+}

@@ -1,0 +1,39 @@
+/* ============================================================
+   TYPOGRAPHY — Explorando Fortaleza
+   Cores de texto baseadas na identidade visual do projeto.
+   ============================================================ */
+
+/* Títulos e textos de alta relevância — grafite escuro #1A202C */
+@utility text-graphite {
+  color: #1A202C;
+}
+
+/* Texto teal — cor primária da marca, títulos de destaque e links ativos #009889 */
+@utility text-teal {
+  color: #009889;
+}
+
+/* Texto azul-céu — cor secundária da marca, links e interações #00A2CE */
+@utility text-sky-blue {
+  color: #00A2CE;
+}
+
+/* Corpo de texto e descrições — cinza médio-escuro #4A5568 */
+@utility text-gray-dark {
+  color: #4A5568;
+}
+
+/* Textos de apoio, legendas e metadados — cinza suave #718096 */
+@utility text-gray-mid {
+  color: #718096;
+}
+
+/* Texto branco para uso sobre fundos coloridos — botões e badges #FFFFFF */
+@utility text-white-pure {
+  color: #FFFFFF;
+}
+
+/* Placeholders de inputs e campos de formulário — cinza-claro #A0AEC0 */
+@utility text-gray-placeholder {
+  color: #A0AEC0;
+}
