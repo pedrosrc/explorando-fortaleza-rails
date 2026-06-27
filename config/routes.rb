@@ -1,7 +1,7 @@
 Rails.application.routes.draw do
+  root to: "places#index"
   get "up" => "rails/health#show", as: :rails_health_check
 
-  root "places#index"
 
   # Fluxo público — apenas leitura
   resources :places, only: [ :index, :show ]
