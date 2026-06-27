@@ -1,0 +1,60 @@
+<header class="sticky top-0 z-50 bg-white-pure border-b border-gray-light shadow-sm">
+  <div class="max-w-7xl mx-auto px-6 lg:px-8">
+    <div class="flex items-center justify-between h-16">
+
+      <%# ── Logo ── %>
+      <%= link_to root_path, class: "flex items-center gap-2 shrink-0" do %>
+        <span class="text-xl font-bold text-teal tracking-tight">
+          Explorando
+          <span class="text-graphite font-semibold">Fortaleza</span>
+        </span>
+      <% end %>
+
+      <%# ── Navegação Desktop ── %>
+      <nav class="hidden md:flex items-center gap-8" aria-label="Navegação principal">
+        <%= link_to "Explorar",
+              root_path,
+              class: "text-sm font-medium text-gray-dark hover:text-teal transition-colors duration-200" %>
+
+        <%= link_to "Sugerir Local",
+              "#sugerir",
+              class: "inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-teal text-white-pure
+                       text-sm font-semibold hover:opacity-90 active:scale-95
+                       transition-all duration-200 shadow-sm" %>
+      </nav>
+
+      <%# ── Menu Mobile ── %>
+      <button
+        type="button"
+        aria-label="Abrir menu"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        class="md:hidden p-2 rounded-lg text-gray-dark hover:bg-gray-ultralight
+               hover:text-teal transition-colors duration-200"
+        data-action="click->mobile-menu#toggle">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none"
+             viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+
+    </div>
+  </div>
+
+  <%# ── Menu Mobile Expandido ── %>
+  <div
+    id="mobile-menu"
+    class="md:hidden hidden border-t border-gray-light bg-white-pure"
+    data-mobile-menu-target="menu">
+    <nav class="px-6 py-4 flex flex-col gap-4" aria-label="Menu mobile">
+      <%= link_to "Explorar",
+            root_path,
+            class: "text-sm font-medium text-gray-dark hover:text-teal transition-colors duration-200" %>
+
+      <%= link_to "Sugerir Local",
+            "#sugerir",
+            class: "inline-flex justify-center items-center px-4 py-2 rounded-lg bg-teal
+                     text-white-pure text-sm font-semibold hover:opacity-90 transition-all duration-200" %>
+    </nav>
+  </div>
+</header>
