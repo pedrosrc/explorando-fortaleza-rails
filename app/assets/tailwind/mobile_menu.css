@@ -1,0 +1,17 @@
+
+.mobile-menu-panel {
+  max-height: 0;
+  opacity: 0;
+  transition:
+    max-height 0.3s ease-in-out,
+    opacity    0.25s ease-in-out;
+}
+
+.mobile-menu-panel.menu-open {
+  max-height: 480px;
+  opacity: 1;
+}
+
+.backdrop-visible {
+  opacity: 1 !important;
+}
