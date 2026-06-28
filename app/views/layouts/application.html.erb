@@ -21,7 +21,9 @@
   <body class="bg-gray-50 flex flex-col min-h-screen">
     <%= render Layout::HeaderComponent.new %>
 
-    <main class="container mx-auto mt-10 px-4 sm:px-6 lg:px-8 flex-grow">
+    <%= yield :hero if content_for?(:hero) %>
+
+    <main class="container mx-auto px-4 sm:px-6 lg:px-8 flex-grow <%= content_for?(:hero) ? 'mt-8' : 'mt-10' %>">
       <%= yield %>
     </main>
   </body>
