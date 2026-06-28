@@ -37,3 +37,8 @@
 @utility text-gray-placeholder {
   color: #A0AEC0;
 }
+
+/* Texto branco suave — subtítulos sobre fundos coloridos */
+@utility text-white-muted {
+  color: rgba(255, 255, 255, 0.82);
+}

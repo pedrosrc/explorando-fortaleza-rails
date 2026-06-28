@@ -23,3 +23,8 @@
 @utility bg-input-field {
   background-color: #F7FAFC;
 }
+
+/* Gradiente hero — fundo da seção principal de destaque */
+@utility bg-hero-gradient {
+  background: linear-gradient(135deg, #007a6d 0%, #009889 45%, #00A2CE 100%);
+}
