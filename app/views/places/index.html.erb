@@ -2,44 +2,25 @@
   <%= render Layout::HeroComponent.new(search_url: places_path) %>
 <% end %>
 
-<div class="w-full">
+<div class="max-w-7xl flex flex-col justify-center">
   <% if notice.present? %>
     <p class="py-2 px-3 bg-green-50 mb-5 text-green-500 font-medium rounded-lg inline-block" id="notice"><%= notice %></p>
   <% end %>
-
-  <div class="pb-8 border-b border-gray-100 mb-8">
-    <h1 class="font-bold text-3xl text-gray-900">Lugares em Fortaleza 🏖️</h1>
-    <p class="text-gray-500 mt-2">Descubra os melhores pontos da cidade</p>
+  
+  <div class="flex flex-row items-center justify-between pb-8 border-b  border-gray-100 mb-8">
+    <div>
+      <h1 class="font-bold text-3xl text-gray-900">Destaques da semana</h1>
+      <p class="text-gray-500 mt-2">Descubra os melhores pontos da cidade</p>
+    </div>
+    
+    <div class="ef-pagination">
+      <%= will_paginate @places, container: false, previous_label: '🡸', next_label: '➔' %>
+    </div>
   </div>
-
-  <%= will_paginate @places %>
-
-  <div id="places" class="min-w-full grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+  <div id="places" class="w-full grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
     <% @places.each do |place| %>
-      <div class="border border-gray-200 rounded-xl p-6 shadow-sm bg-white flex flex-col justify-between hover:shadow-md transition">
-        <div>
-          <h2 class="text-xl font-bold mb-2 text-gray-900"><%= place.name %></h2>
-          <p class="text-gray-600 mb-4 line-clamp-2"><%= place.description %></p>
-
-          <% if place.categories.any? %>
-            <div class="flex flex-wrap gap-1 mb-4">
-              <% place.categories.each do |category| %>
-                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800">
-                  <%= category.icon %> <%= category.name %>
-                </span>
-              <% end %>
-            </div>
-          <% end %>
-
-          <div class="mb-4 text-sm text-gray-500 bg-gray-50 p-3 rounded-lg border border-gray-100">
-            <strong class="text-gray-700 block mb-1">Endereço:</strong>
-            <%= place.address %>
-          </div>
-        </div>
-        <div>
-          <%= link_to 'Ver detalhes', place, class: "mt-4 w-full text-center rounded-lg py-2.5 px-4 bg-gray-100 text-gray-800 font-medium block hover:bg-gray-200 transition" %>
-        </div>
-      </div>
+      <%= render Layout::PlaceCardComponent.new(place: place) %>
     <% end %>
   </div>
+
 </div>
