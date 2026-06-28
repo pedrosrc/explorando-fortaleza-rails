@@ -1,0 +1,78 @@
+.ef-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: right;
+  gap: 0.375rem;
+  padding: 2rem 0;
+}
+
+.ef-pagination .page,
+.ef-pagination a,
+.ef-pagination span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.25rem;
+  height: 2.25rem;
+  padding: 0 0.5rem;
+  border-radius: 0.75rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.ef-pagination a {
+  color: #4A5568;
+}
+
+.ef-pagination a:hover {
+  background-color: #009889;
+  color: #ffffff;
+}
+
+.ef-pagination .current {
+  background-color: #009889;
+  color: #ffffff;
+  font-weight: 700;
+  box-shadow: 0 1px 3px rgba(0, 152, 137, 0.35);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.25rem;
+  height: 2.25rem;
+  padding: 0 0.5rem;
+  border-radius: 0.75rem;
+  font-size: 0.875rem;
+  text-decoration: none;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.ef-pagination .previous_page a,
+.ef-pagination .next_page a {
+  color: #009889;
+  border: 1.5px solid #009889;
+}
+
+.ef-pagination .previous_page a:hover,
+.ef-pagination .next_page a:hover {
+  background-color: #009889;
+  color: #ffffff;
+}
+
+.ef-pagination .previous_page.disabled,
+.ef-pagination .next_page.disabled {
+  opacity: 0.3;
+  pointer-events: none;
+}
+
+.ef-pagination .gap {
+  color: #718096;
+  pointer-events: none;
+  min-width: auto;
+  padding: 0 0.25rem;
+}
+
+.pagination .prev_page, .pagination .next_page {
+  display: none;
+}
