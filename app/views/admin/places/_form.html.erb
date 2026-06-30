@@ -11,6 +11,16 @@
   <% end %>
 
   <div class="my-6">
+    <%= form.label :cover_image, "Imagem de Capa (Principal)" %>
+    <%= form.file_field :cover_image, accept: 'image/png,image/gif,image/jpeg,image/webp' %>
+  </div>
+
+  <div class="my-6">
+    <%= form.label :gallery_images, "Galeria de Imagens (Selecione várias)" %>
+    <%= form.file_field :gallery_images, multiple: true, accept: 'image/png,image/gif,image/jpeg,image/webp' %>
+  </div>
+
+  <div class="my-6">
     <%= form.label :name, "Nome", class: "block font-semibold mb-2 text-gray-800" %>
     <%= form.text_field :name, class: "block shadow-sm rounded-lg border border-gray-300 outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 px-4 py-3 w-full transition bg-gray-50 focus:bg-white", placeholder: "Nome do lugar" %>
   </div>

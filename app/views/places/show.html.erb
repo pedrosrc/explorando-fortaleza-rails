@@ -1,5 +1,24 @@
 <div class="mx-auto md:w-2/3 w-full">
   <div class="border border-gray-200 rounded-xl p-8 bg-white shadow-sm">
+    <div>
+      <div class="place-cover">
+        <% if @place.cover_image.attached? %>
+          <%= image_tag @place.cover_image, alt: "Capa de #{@place.name}", class: "cover-img" %>
+        <% else %>
+          <p>Sem imagem de capa disponível.</p>
+        <% end %>
+      </div>
+      <h3>Galeria de Fotos</h3>
+      <div class="gallery-scroll">
+        <% if @place.gallery_images.attached? %>
+          <% @place.gallery_images.each do |image| %>
+            <%= image_tag image, class: "gallery-img" %>
+          <% end %>
+        <% else %>
+          <p>Nenhuma foto na galeria ainda.</p>
+        <% end %>
+      </div>
+    </div>
     <div class="border-b border-gray-100 pb-6 mb-6">
       <h1 class="font-bold text-4xl text-gray-900 mb-4"><%= @place.name %></h1>
       <p class="text-lg text-gray-700 leading-relaxed mb-4"><%= @place.description %></p>

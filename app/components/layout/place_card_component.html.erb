@@ -2,17 +2,21 @@
   <%# Imagem placeholder — substituir por image_tag quando implementado %>
   <div class="relative h-48 bg-gray-ultralight flex items-center justify-center overflow-hidden">
     <div class="flex flex-col items-center gap-2 text-gray-placeholder">
-      <svg xmlns="http://www.w3.org/2000/svg" class="w-10 h-10 opacity-40" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909M3 20.25h18M3.75 4.5h16.5A.75.75 0 0121 5.25v13.5a.75.75 0 01-.75.75H3.75A.75.75 0 013 18.75V5.25A.75.75 0 013.75 4.5z" />
-      </svg>
-      <span class="text-xs">Imagem em breve</span>
+      <% if @place.cover_image.attached? %>
+        <%= image_tag @place.cover_image, alt: "Capa de #{@place.name}", class: "cover-img" %>
+      <% else %>
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-10 h-10 opacity-40" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909M3 20.25h18M3.75 4.5h16.5A.75.75 0 0121 5.25v13.5a.75.75 0 01-.75.75H3.75A.75.75 0 013 18.75V5.25A.75.75 0 013.75 4.5z" />
+        </svg>
+        <span class="text-xs">Imagem em breve</span>
+      <% end %>
     </div>
 
     <% if @place.categories.any? %>
       <div class="absolute top-3 left-3 flex flex-wrap gap-1">
         <% @place.categories.first(2).each do |category| %>
           <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium bg-white-pure text-teal shadow-sm">
-            <%= category.icon %> <%= category.name %>
+            <%= category.name %>
           </span>
         <% end %>
       </div>
