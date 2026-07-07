@@ -1,58 +1,79 @@
 <div class="mx-auto md:w-2/3 w-full">
-  <div class="border border-gray-200 rounded-xl p-8 bg-white shadow-sm">
-    <div>
-      <div class="place-cover">
+  <article class="bg-white rounded-3xl overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.08)] border border-gray-100">
+    <div class="p-4 sm:p-6 md:p-10 flex flex-col md:flex-row gap-4 sm:gap-6 md:gap-8">
+      <div class="relative w-full md:w-2/5 aspect-video md:aspect-auto h-auto md:h-72 rounded-2xl overflow-hidden bg-gray-100 shrink-0">
         <% if @place.cover_image.attached? %>
-          <%= image_tag @place.cover_image, alt: "Capa de #{@place.name}", class: "cover-img" %>
+          <%= image_tag @place.cover_image, alt: "Capa de #{@place.name}", class: "absolute inset-0 w-full h-full object-cover" %>
         <% else %>
-          <p>Sem imagem de capa disponível.</p>
+          <div class="absolute inset-0 flex items-center justify-center text-gray-mid text-center px-4">Sem imagem de capa disponível.</div>
         <% end %>
       </div>
-      <h3>Galeria de Fotos</h3>
-      <div class="gallery-scroll">
-        <% if @place.gallery_images.attached? %>
-          <% @place.gallery_images.each do |image| %>
-            <%= image_tag image, class: "gallery-img" %>
-          <% end %>
-        <% else %>
-          <p>Nenhuma foto na galeria ainda.</p>
+
+      <div class="flex-1 space-y-4">
+        <h1 class="font-extrabold text-2xl sm:text-3xl md:text-4xl text-graphite leading-tight"><%= @place.name %></h1>
+
+        <% if @place.categories.any? %>
+          <div class="flex flex-wrap gap-2">
+            <% @place.categories.each do |category| %>
+              <span class="bg-teal text-white-pure px-3 sm:px-4 py-1.5 sm:py-2 rounded-full flex items-center gap-2 text-xs sm:text-sm font-semibold shadow-sm">
+                <%= category.name %>
+              </span>
+            <% end %>
+          </div>
         <% end %>
+
+        <p class="text-base sm:text-lg text-gray-dark leading-relaxed"><%= @place.description %></p>
+        <% if @place.content.present? %>
+          <section class="bg-gray-50 border border-gray-100 p-4 sm:p-6 md:p-8 rounded-3xl">
+            <h3 class="text-lg sm:text-xl font-semibold text-graphite mb-4">Sobre</h3>
+            <p class="whitespace-pre-line text-justify text-gray-dark leading-relaxed"><%= @place.content %></p>
+          </section>
+        <% end %>
+
       </div>
     </div>
-    <div class="border-b border-gray-100 pb-6 mb-6">
-      <h1 class="font-bold text-4xl text-gray-900 mb-4"><%= @place.name %></h1>
-      <p class="text-lg text-gray-700 leading-relaxed mb-4"><%= @place.description %></p>
-      <% if @place.categories.any? %>
-        <div class="flex flex-wrap gap-2">
-          <% @place.categories.each do |category| %>
-            <span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-blue-100 text-blue-800">
-              <%= category.icon %> <%= category.name %>
-            </span>
-          <% end %>
+
+    <div class="px-4 sm:px-6 md:px-10 pb-4 sm:pb-6 md:pb-10 space-y-8 md:space-y-10">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div class="bg-gray-50 border border-gray-100 p-4 sm:p-5 rounded-2xl">
+          <p class="text-xs text-gray-mid uppercase font-semibold tracking-wider mb-1">Endereço</p>
+          <p class="font-medium text-graphite break-words"><%= @place.address %></p>
         </div>
-      <% end %>
-    </div>
-
-    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8 p-5 bg-gray-50 rounded-lg border border-gray-100">
-      <div>
-        <p class="text-sm text-gray-500 uppercase font-semibold tracking-wider mb-1">Endereço</p>
-        <p class="font-medium text-gray-900"><%= @place.address %></p>
+        <div class="bg-gray-50 border border-gray-100 p-4 sm:p-5 rounded-2xl">
+          <p class="text-xs text-gray-mid uppercase font-semibold tracking-wider mb-1">Coordenadas</p>
+          <p class="font-medium text-graphite break-words"><%= @place.latitude.presence || "N/A" %>, <%= @place.longitude.presence || "N/A" %></p>
+        </div>
       </div>
-      <div>
-        <p class="text-sm text-gray-500 uppercase font-semibold tracking-wider mb-1">Coordenadas</p>
-        <p class="font-medium text-gray-900"><%= @place.latitude.presence || "N/A" %>, <%= @place.longitude.presence || "N/A" %></p>
+
+      <section data-controller="lightbox">
+        <h3 class="text-lg sm:text-xl font-semibold text-graphite mb-4">Galeria de Fotos</h3>
+        <% if @place.gallery_images.attached? %>
+          <div class="flex gap-3 overflow-x-auto pb-2 snap-x snap-mandatory scroll-smooth hide-scrollbar">
+            <% @place.gallery_images.each do |image| %>
+              <%= image_tag image,
+                    class: "w-24 h-24 sm:w-32 sm:h-32 md:w-36 md:h-36 rounded-xl object-cover shrink-0 snap-start cursor-pointer hover:scale-105 transition-transform",
+                    data: { action: "click->lightbox#open", lightbox_src: url_for(image) } %>
+            <% end %>
+          </div>
+        <% else %>
+          <p class="text-gray-mid">Nenhuma foto na galeria ainda.</p>
+        <% end %>
+
+        <div data-lightbox-target="modal"
+             data-action="click->lightbox#closeOnBackdrop"
+             class="lightbox-overlay fixed inset-0 z-50 items-center justify-center bg-black/80 p-4">
+          <button type="button"
+                  data-action="click->lightbox#close"
+                  class="absolute top-3 right-3 sm:top-4 sm:right-4 text-white-pure text-3xl leading-none hover:opacity-80"
+                  aria-label="Fechar">&times;</button>
+          <%= image_tag "", data: { lightbox_target: "image" }, class: "max-h-[80vh] sm:max-h-[85vh] max-w-full rounded-xl object-contain" %>
+        </div>
+      </section>
+
+
+      <div class="pt-6 border-t border-gray-100">
+        <%= link_to "← Voltar para lista", places_path, class: "block sm:inline-block text-center rounded-full py-2.5 px-6 bg-gray-100 text-graphite font-medium hover:bg-gray-200 transition" %>
       </div>
     </div>
-
-    <% if @place.content.present? %>
-      <div class="prose max-w-none text-gray-800 mb-8 bg-gray-50 p-6 rounded-lg border border-gray-100">
-        <h3 class="text-xl font-semibold mb-4 text-gray-900">Sobre</h3>
-        <p class="whitespace-pre-line text-justify leading-relaxed"><%= @place.content %></p>
-      </div>
-    <% end %>
-
-    <div class="pt-6 border-t border-gray-100">
-      <%= link_to "← Voltar para lista", places_path, class: "rounded-lg py-2.5 px-6 bg-gray-100 text-gray-800 font-medium hover:bg-gray-200 transition" %>
-    </div>
-  </div>
+  </article>
 </div>
