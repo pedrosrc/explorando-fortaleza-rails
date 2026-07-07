@@ -4,7 +4,11 @@ Rails.application.routes.draw do
 
 
   # Fluxo público — apenas leitura
-  resources :places, only: [ :index, :show ]
+  resources :places, only: [ :index, :show ] do
+    collection do
+      get :random
+    end
+  end
 
   # Sessão de admin
   get    "login",  to: "sessions#new",     as: :new_session

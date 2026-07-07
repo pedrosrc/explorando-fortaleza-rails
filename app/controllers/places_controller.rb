@@ -8,6 +8,11 @@ class PlacesController < ApplicationController
   def show
   end
 
+  def random
+    place = Place.order(Arel.sql("RANDOM()")).first
+    redirect_to place ? place_path(place) : places_path
+  end
+
   private
 
     def set_place
