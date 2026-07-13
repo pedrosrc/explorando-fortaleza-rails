@@ -7,13 +7,13 @@
     <p class="py-2 px-3 bg-green-50 mb-5 text-green-500 font-medium rounded-lg inline-block" id="notice"><%= notice %></p>
   <% end %>
   
-  <div class="flex flex-row items-center justify-between pb-8 border-b  border-gray-100 mb-8">
+  <div class="flex flex-row items-center justify-between pb-8 border-b border-gray-100 mb-8">
     <div>
       <h1 class="font-bold text-3xl text-gray-900">Destaques da semana</h1>
       <p class="text-gray-500 mt-2">Descubra os melhores pontos da cidade</p>
     </div>
     
-    <div class="ef-pagination">
+    <div class="ef-pagination hidden md:block">
       <%= will_paginate @places, container: false, previous_label: '🡸', next_label: '➔' %>
     </div>
   </div>
@@ -21,6 +21,9 @@
     <% @places.each do |place| %>
       <%= render Layout::PlaceCardComponent.new(place: place) %>
     <% end %>
+  </div>
+  <div class="ef-pagination">
+    <%= will_paginate @places, container: false, previous_label: '🡸', next_label: '➔' %>
   </div>
 
 </div>
