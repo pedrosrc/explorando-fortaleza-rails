@@ -1,0 +1,3 @@
+-I test
+--require rails_helper
+--pattern "test/**/*_spec.rb"

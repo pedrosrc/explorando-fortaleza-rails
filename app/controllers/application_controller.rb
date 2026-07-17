@@ -3,6 +3,8 @@ class ApplicationController < ActionController::Base
 
   allow_browser versions: :modern
 
+  before_action :require_authentication
+
   private
 
     def current_user

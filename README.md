@@ -129,3 +129,24 @@ The database contains the following main tables:
 2. **`places`**: Stores tourist spots with `name`, `description`, `content` (detailed description), `address`, `latitude`, and `longitude`.
 3. **`categories`**: Stores tags like `Praia` or `Natureza` with their respective icons and unique slugs.
 4. **`place_categories`**: Junction table for the many-to-many relationship between places and categories.
+
+---
+
+## ✅ Running RSpec Tests
+
+Besides the Minitest suite (`bin/rails test`), the project also has RSpec tests (models and controllers) located under `/test`.
+
+Prepare the test database (only needed once, or after schema changes):
+```bash
+bin/rails db:test:prepare
+```
+
+Run the full RSpec suite:
+```bash
+bundle exec rspec
+```
+
+Run a single spec file:
+```bash
+bundle exec rspec test/models/place_spec.rb
+```
