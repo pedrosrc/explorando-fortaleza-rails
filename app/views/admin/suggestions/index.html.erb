@@ -1,0 +1,33 @@
+<div class="w-full">
+  <% if notice.present? %>
+    <p class="py-2 px-3 bg-green-50 mb-5 text-green-500 font-medium rounded-lg inline-block" id="notice"><%= notice %></p>
+  <% end %>
+
+  <div class="flex justify-between items-center pb-8 border-b border-gray-100 mb-8">
+    <h1 class="font-bold text-3xl text-gray-900">Gerenciar Sugestões</h1>
+  </div>
+
+  <%= will_paginate @suggestions %>
+
+  <div id="suggestions" class="min-w-full grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+    <% @suggestions.each do |suggestion| %>
+      <div class="border border-gray-200 rounded-xl p-6 shadow-sm bg-white flex flex-col justify-between hover:shadow-md transition">
+        <div>
+          <h2 class="text-xl font-bold mb-2 text-gray-900"><%= suggestion.title %></h2>
+          <p class="text-gray-600 mb-4 line-clamp-2"><%= suggestion.description %></p>
+          <p class="text-xs text-gray-400 uppercase tracking-wider font-semibold mb-4">
+            <%= l(suggestion.created_at, format: :short) %>
+          </p>
+        </div>
+
+        <div class="flex gap-2 mt-4">
+          <%= link_to "Ver", admin_suggestion_path(suggestion),
+                class: "flex-1 text-center rounded-lg py-2 px-3 bg-gray-100 text-gray-800 font-medium hover:bg-gray-200 transition text-sm" %>
+          <%= button_to "Deletar", admin_suggestion_path(suggestion), method: :delete,
+                class: "flex-1 text-center rounded-lg py-2 px-3 bg-red-50 text-red-600 font-medium hover:bg-red-100 transition border border-red-200 cursor-pointer text-sm",
+                data: { turbo_confirm: "Tem certeza que deseja remover a sugestão \"#{suggestion.title}\"?" } %>
+        </div>
+      </div>
+    <% end %>
+  </div>
+</div>
