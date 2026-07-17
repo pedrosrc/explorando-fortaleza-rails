@@ -27,6 +27,13 @@ RSpec.describe Admin::PlacesController, type: :request do
       expect(response).to have_http_status(:success)
     end
 
+    it "GET /admin/places/new prefills from a suggestion when suggestion_id is given" do
+      suggestion = Suggestion.create!(title: "Praia Mansa", description: "Um lugar tranquilo.")
+      get new_admin_place_path(suggestion_id: suggestion.id)
+      expect(response).to have_http_status(:success)
+      expect(response.body).to include("Praia Mansa")
+    end
+
     it "creates a place with valid params" do
       expect {
         post admin_places_path, params: { place: { name: "Praia do Futuro" } }

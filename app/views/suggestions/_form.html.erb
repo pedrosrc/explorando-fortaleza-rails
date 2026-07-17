@@ -1,0 +1,28 @@
+<% if suggestion.errors.any? %>
+  <div class="bg-red-50 text-red-600 px-4 py-3 rounded-lg mb-6 border border-red-100">
+    <ul class="text-sm space-y-1">
+      <% suggestion.errors.each do |error| %>
+        <li><%= error.full_message %></li>
+      <% end %>
+    </ul>
+  </div>
+<% end %>
+
+<%= form_with(model: suggestion, url: suggestions_path, class: "space-y-6") do |form| %>
+  <div>
+    <%= form.label :title, "Título", class: "block text-sm font-semibold text-graphite mb-2" %>
+    <%= form.text_field :title,
+          class: "w-full bg-input-field border-0 rounded-xl focus:ring-2 focus:ring-[#009889]/40 py-3 px-4 transition-all",
+          placeholder: "Ex: Praia Mansa" %>
+  </div>
+
+  <div>
+    <%= form.label :description, "Descrição", class: "block text-sm font-semibold text-graphite mb-2" %>
+    <%= form.text_area :description, rows: 4,
+          class: "w-full bg-input-field border-0 rounded-xl focus:ring-2 focus:ring-[#009889]/40 py-3 px-4 transition-all",
+          placeholder: "Conte-nos o que torna este lugar especial..." %>
+  </div>
+
+  <%= form.submit "Enviar Sugestão",
+        class: "w-full bg-teal hover:opacity-90 text-white-pure font-bold py-4 rounded-xl transition-all shadow-lg uppercase tracking-widest cursor-pointer" %>
+<% end %>

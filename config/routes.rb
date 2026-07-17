@@ -9,6 +9,7 @@ Rails.application.routes.draw do
       get :random
     end
   end
+  resources :suggestions, only: [ :create ]
 
   # Sessão de admin
   get    "login",  to: "sessions#new",     as: :new_session
@@ -19,5 +20,6 @@ Rails.application.routes.draw do
   namespace :admin do
     root "places#index"
     resources :places
+    resources :suggestions, only: [ :index, :show, :destroy ]
   end
 end

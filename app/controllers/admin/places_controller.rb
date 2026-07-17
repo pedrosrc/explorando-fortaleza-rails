@@ -11,6 +11,10 @@ module Admin
 
     def new
       @place = Place.new
+      if (suggestion = Suggestion.find_by(id: params[:suggestion_id]))
+        @place.name = suggestion.title
+        @place.description = suggestion.description
+      end
     end
 
     def edit

@@ -1,0 +1,33 @@
+<div class="mx-auto md:w-2/3 w-full">
+  <% if notice.present? %>
+    <p class="py-2 px-3 bg-green-50 mb-5 text-green-500 font-medium rounded-lg inline-block" id="notice"><%= notice %></p>
+  <% end %>
+
+  <div class="flex flex-col md:flex-row gap-6">
+    <div class="flex-1 border border-gray-200 rounded-xl p-8 bg-white shadow-sm">
+      <div class="border-b border-gray-100 pb-6 mb-6">
+        <h1 class="font-bold text-3xl text-gray-900 mb-2"><%= @suggestion.title %></h1>
+        <p class="text-sm text-gray-500 uppercase font-semibold tracking-wider">
+          Enviada em <%= l(@suggestion.created_at, format: :short) %>
+        </p>
+      </div>
+
+      <p class="text-lg text-gray-700 leading-relaxed whitespace-pre-line"><%= @suggestion.description %></p>
+    </div>
+
+    <div class="md:w-72 shrink-0 border border-gray-200 rounded-xl p-6 bg-white shadow-sm flex flex-col gap-3">
+      <h2 class="font-bold text-lg text-gray-900 mb-2">Transformar em Place</h2>
+      <p class="text-sm text-gray-600 mb-2">
+        Crie um novo Place já preenchido com o título e a descrição desta sugestão.
+      </p>
+
+      <%= link_to "Criar Place a partir desta sugestão", new_admin_place_path(suggestion_id: @suggestion.id),
+            class: "text-center rounded-lg py-2.5 px-5 bg-indigo-600 text-white font-medium hover:bg-indigo-700 transition shadow-sm" %>
+      <%= link_to "Voltar para lista", admin_suggestions_path,
+            class: "text-center rounded-lg py-2.5 px-5 bg-gray-100 text-gray-800 font-medium hover:bg-gray-200 transition" %>
+      <%= button_to "Deletar", admin_suggestion_path(@suggestion), method: :delete,
+            class: "w-full text-center rounded-lg py-2.5 px-5 bg-red-50 text-red-600 font-medium hover:bg-red-100 hover:text-red-700 transition border border-red-200 cursor-pointer",
+            data: { turbo_confirm: "Tem certeza que deseja remover a sugestão \"#{@suggestion.title}\"?" } %>
+    </div>
+  </div>
+</div>
