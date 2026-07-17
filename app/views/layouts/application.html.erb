@@ -5,35 +5,42 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="mobile-web-app-capable" content="yes">
+    <meta name="description" content="<%= content_for(:description) || "Descubra os melhores pontos turísticos, restaurantes, praias e atrações de Fortaleza, Ceará." %>">
+    <meta name="keywords" content="Fortaleza, turismo, pontos turísticos, praias, restaurantes, Ceará, o que fazer em Fortaleza">
+    <meta name="author" content="Explorando Fortaleza">
+    <meta name="theme-color" content="#009889">
+
+    <%# Open Graph %>
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Explorando Fortaleza">
+    <meta property="og:title" content="<%= content_for(:og_title) || content_for(:title) || "Explorando Fortaleza" %>">
+    <meta property="og:description" content="<%= content_for(:og_description) || content_for(:description) || "Descubra os melhores pontos turísticos, restaurantes, praias e atrações de Fortaleza, Ceará." %>">
+    <meta property="og:url" content="<%= request.original_url %>">
+    <meta property="og:locale" content="pt_BR">
+
+    <%# Twitter Card %>
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="<%= content_for(:og_title) || content_for(:title) || "Explorando Fortaleza" %>">
+    <meta name="twitter:description" content="<%= content_for(:og_description) || content_for(:description) || "Descubra os melhores pontos turísticos, restaurantes, praias e atrações de Fortaleza, Ceará." %>">
+
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
 
     <%= yield :head %>
 
-    <link rel="icon" href="/icon.png" type="image/png">
-    <link rel="icon" href="/icon.svg" type="image/svg+xml">
-    <link rel="apple-touch-icon" href="/icon.png">
+    <link rel="icon" href="<%= asset_path('favicon.png') %>" type="image/png">
+    <link rel="apple-touch-icon" href="<%= asset_path('favicon.png') %>">
 
     <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
     <%= javascript_importmap_tags %>
   </head>
 
   <body class="bg-gray-50 flex flex-col min-h-screen">
-    <header class="bg-white border-b border-gray-200 shadow-sm">
-      <div class="container mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex justify-between items-center h-16">
-          <div class="flex-shrink-0">
-            <%= link_to "Explorando Fortaleza 🏖️", root_path, class: "text-gray-900 font-bold text-xl" %>
-          </div>
-          <nav class="flex items-center gap-4">
-            <%= link_to "Lugares", places_path,
-                  class: "text-gray-600 hover:text-gray-900 text-sm font-medium transition" %>
-          </nav>
-        </div>
-      </div>
-    </header>
+    <%= render Layout::HeaderComponent.new %>
 
-    <main class="container mx-auto mt-10 px-4 sm:px-6 lg:px-8 flex-grow">
+    <%= yield :hero if content_for?(:hero) %>
+
+    <main class="flex mx-auto mb-8 px-4 sm:px-6 lg:px-8 grow <%= content_for?(:hero) ? 'mt-8' : 'mt-10' %>">
       <%= yield %>
     </main>
   </body>

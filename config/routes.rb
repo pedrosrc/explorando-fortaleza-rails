@@ -1,10 +1,14 @@
 Rails.application.routes.draw do
+  root to: "places#index"
   get "up" => "rails/health#show", as: :rails_health_check
 
-  root "places#index"
 
   # Fluxo público — apenas leitura
-  resources :places, only: [ :index, :show ]
+  resources :places, only: [ :index, :show ] do
+    collection do
+      get :random
+    end
+  end
 
   # Sessão de admin
   get    "login",  to: "sessions#new",     as: :new_session

@@ -46,7 +46,8 @@ module Admin
       end
 
       def place_params
-        params.expect(place: [ :name, :description, :content, :address, :latitude, :longitude, category_ids: [] ])
+        params.expect(place: [ :name, :description, :content, :address, :latitude, :longitude,
+        :cover_image, gallery_images: [], category_ids: [] ])
       end
   end
 end

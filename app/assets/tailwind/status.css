@@ -1,0 +1,24 @@
+/* ============================================================
+   STATUS — Explorando Fortaleza
+   Cores de feedback visual: avaliações, tags de categoria.
+   ============================================================ */
+
+/* Estrelas de avaliação — dourado âmbar #ECC94B */
+@utility text-gold-star {
+  color: #ECC94B;
+}
+
+/* Fundo de tags de categoria (ex: "Praias") — menta claro #E6FFFA */
+@utility bg-mint-light {
+  background-color: #E6FFFA;
+}
+
+/* Texto de tags de categoria — teal escuro #2C7A7B */
+@utility text-teal-dark {
+  color: #2C7A7B;
+}
+
+/* Borda de tags de categoria — teal escuro #2C7A7B */
+@utility border-teal-dark {
+  border-color: #2C7A7B;
+}

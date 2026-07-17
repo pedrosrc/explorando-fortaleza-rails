@@ -1,0 +1,30 @@
+/* ============================================================
+   BACKGROUNDS — Explorando Fortaleza
+   Fundos de seções, modais e formulários.
+   ============================================================ */
+
+/* Fundo principal da página — branco puro #FFFFFF */
+@utility bg-white-pure {
+  background-color: #FFFFFF;
+}
+
+/* Fundo de seções de destaque — cinza ultra-claro #F8FAFC */
+@utility bg-gray-ultralight {
+  background-color: #F8FAFC;
+}
+
+/* Overlay semitransparente com desfoque para modais */
+@utility bg-black-overlay {
+  background-color: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(4px);
+}
+
+/* Fundo interno de inputs e campos de formulário — #F7FAFC */
+@utility bg-input-field {
+  background-color: #F7FAFC;
+}
+
+/* Gradiente hero — fundo da seção principal de destaque */
+@utility bg-hero-gradient {
+  background: linear-gradient(135deg, #007a6d 0%, #009889 45%, #00A2CE 100%);
+}

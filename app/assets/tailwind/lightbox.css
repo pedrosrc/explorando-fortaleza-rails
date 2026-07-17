@@ -1,0 +1,10 @@
+.lightbox-overlay {
+  display: none;
+  opacity: 0;
+  transition: opacity 0.25s ease-in-out;
+}
+
+.lightbox-overlay.lightbox-visible {
+  display: flex;
+  opacity: 1;
+}

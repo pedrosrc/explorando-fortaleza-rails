@@ -2,10 +2,15 @@ class PlacesController < ApplicationController
   before_action :set_place, only: %i[ show ]
 
   def index
-    @places = Place.paginate(page: params[:page], per_page: 20)
+    @places = Place.paginate(page: params[:page], per_page: 15)
   end
 
   def show
+  end
+
+  def random
+    place = Place.order(Arel.sql("RANDOM()")).first
+    redirect_to place ? place_path(place) : places_path
   end
 
   private

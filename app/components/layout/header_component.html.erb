@@ -1,0 +1,87 @@
+<header
+  class="sticky top-0 z-50 bg-white-pure border-b border-gray-light shadow-sm"
+  data-controller="mobile-menu">
+
+  <div
+    data-mobile-menu-target="backdrop"
+    data-action="click->mobile-menu#closeOnBackdrop"
+    class="hidden fixed inset-0 z-40 bg-graphite/40 transition-opacity duration-300 opacity-0 md:hidden"
+    aria-hidden="true">
+  </div>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6">
+    <div class="flex items-center justify-between h-16 w-full">
+
+      <%= link_to root_path, class: "flex items-center gap-2 shrink-0 z-50 relative" do %>
+        <%= image_tag "favicon.png", alt: "Explorando Fortaleza", class: "h-8 w-8 object-contain" %>
+        <span class="text-xl font-bold text-teal tracking-tight">
+          Explorando
+          <span class="text-graphite font-semibold">Fortaleza</span>
+        </span>
+      <% end %>
+
+      <nav class="hidden md:flex items-center gap-8" aria-label="Navegação principal">
+
+        <%= link_to "Sugerir Local",
+              random_places_path,
+              class: "inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-teal text-white-pure
+                       text-sm font-semibold hover:opacity-90 active:scale-95
+                       transition-all duration-200 shadow-sm" %>
+      </nav>
+
+      <button
+        type="button"
+        aria-label="Abrir menu"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        class="md:hidden relative z-50 p-2 rounded-lg text-gray-dark
+               hover:bg-gray-ultralight hover:text-teal transition-colors duration-200"
+        data-action="click->mobile-menu#toggle"
+        data-mobile-menu-target="toggle">
+
+        <svg
+          data-mobile-menu-target="iconOpen"
+          xmlns="http://www.w3.org/2000/svg"
+          class="h-6 w-6 transition-all duration-200"
+          fill="none" viewBox="0 0 24 24"
+          stroke="currentColor" stroke-width="2"
+          aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+
+        <svg
+          data-mobile-menu-target="iconClose"
+          xmlns="http://www.w3.org/2000/svg"
+          class="h-6 w-6 hidden transition-all duration-200"
+          fill="none" viewBox="0 0 24 24"
+          stroke="currentColor" stroke-width="2"
+          aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+    </div>
+  </div>
+
+  <div
+    id="mobile-menu"
+    class="md:hidden hidden border-t border-gray-light bg-white
+           overflow-hidden transition-all duration-300 ease-in-out
+           max-h-0 opacity-0 mobile-menu-panel"
+    data-mobile-menu-target="menu"
+    aria-label="Menu mobile"
+    role="navigation">
+
+    <nav class="px-6 py-6 flex flex-col gap-2">
+
+      <%= link_to "Sugerir Local",
+              random_places_path,
+            class: "flex items-center justify-center gap-2 mt-2 px-4 py-3 rounded-xl
+                     bg-teal text-white-pure text-sm font-semibold
+                     hover:opacity-90 active:scale-[0.98] transition-all duration-200 shadow-sm",
+            data: { action: "click->mobile-menu#closeOnLink" } %>
+
+    </nav>
+  </div>
+
+</header>
