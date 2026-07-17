@@ -40,7 +40,7 @@
 
     <%= yield :hero if content_for?(:hero) %>
 
-    <main class="flex mx-auto mb-8 px-4 sm:px-6 lg:px-8 grow <%= content_for?(:hero) ? 'mt-8' : 'mt-10' %>">
+    <main class="flex flex-col mx-auto w-full mb-8 grow <%= content_for?(:hero) ? 'mt-8' : 'mt-10' %>">
       <%= yield %>
     </main>
   </body>

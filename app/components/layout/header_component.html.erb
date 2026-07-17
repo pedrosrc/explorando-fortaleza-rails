@@ -23,7 +23,7 @@
       <nav class="hidden md:flex items-center gap-8" aria-label="Navegação principal">
 
         <%= link_to "Sugerir Local",
-              random_places_path,
+              root_path(anchor: "sugerir"),
               class: "inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-teal text-white-pure
                        text-sm font-semibold hover:opacity-90 active:scale-95
                        transition-all duration-200 shadow-sm" %>
@@ -75,7 +75,7 @@
     <nav class="px-6 py-6 flex flex-col gap-2">
 
       <%= link_to "Sugerir Local",
-              random_places_path,
+              root_path(anchor: "sugerir"),
             class: "flex items-center justify-center gap-2 mt-2 px-4 py-3 rounded-xl
                      bg-teal text-white-pure text-sm font-semibold
                      hover:opacity-90 active:scale-[0.98] transition-all duration-200 shadow-sm",
