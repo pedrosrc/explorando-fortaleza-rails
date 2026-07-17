@@ -10,3 +10,7 @@ default: &default
 development:
   <<: *default
   database: explorando_fortaleza_development
+
+test:
+  <<: *default
+  database: explorando_fortaleza_test
