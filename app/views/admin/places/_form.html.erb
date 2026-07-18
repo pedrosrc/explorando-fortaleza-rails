@@ -20,19 +20,49 @@
     <%= form.file_field :gallery_images, multiple: true, accept: 'image/png,image/gif,image/jpeg,image/webp' %>
   </div>
 
-  <div class="my-6">
-    <%= form.label :name, "Nome", class: "block font-semibold mb-2 text-gray-800" %>
-    <%= form.text_field :name, class: "block shadow-sm rounded-lg border border-gray-300 outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 px-4 py-3 w-full transition bg-gray-50 focus:bg-white", placeholder: "Nome do lugar" %>
-  </div>
+  <div data-controller="generate-description" data-generate-description-url-value="<%= generate_description_admin_places_path %>">
+    <div class="my-6">
+      <%= form.label :name, "Nome", class: "block font-semibold mb-2 text-gray-800" %>
+      <%= form.text_field :name, data: { "generate-description-target": "name" }, class: "block shadow-sm rounded-lg border border-gray-300 outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 px-4 py-3 w-full transition bg-gray-50 focus:bg-white", placeholder: "Nome do lugar" %>
+    </div>
 
-  <div class="my-6">
-    <%= form.label :description, "Descrição", class: "block font-semibold mb-2 text-gray-800" %>
-    <%= form.text_field :description, class: "block shadow-sm rounded-lg border border-gray-300 outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 px-4 py-3 w-full transition bg-gray-50 focus:bg-white", placeholder: "Descrição curta" %>
-  </div>
+    <div class="my-6">
+      <%= form.label :description, "Descrição", class: "block font-semibold mb-2 text-gray-800" %>
+      <%= form.text_field :description, class: "block shadow-sm rounded-lg border border-gray-300 outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 px-4 py-3 w-full transition bg-gray-50 focus:bg-white", placeholder: "Descrição curta" %>
+    </div>
 
-  <div class="my-6">
-    <%= form.label :content, "Conteúdo (Sobre)", class: "block font-semibold mb-2 text-gray-800" %>
-    <%= form.text_area :content, rows: 6, class: "block shadow-sm rounded-lg border border-gray-300 outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 px-4 py-3 w-full transition bg-gray-50 focus:bg-white", placeholder: "Descrição detalhada sobre o lugar..." %>
+    <div class="my-6">
+      <div class="flex justify-between items-center mb-2">
+        <%= form.label :content, "Conteúdo (Sobre)", class: "block font-semibold text-gray-800" %>
+        <button type="button" data-generate-description-target="button" data-action="generate-description#openModal"
+                class="rounded-lg py-2 px-4 bg-indigo-50 text-indigo-700 text-sm font-semibold cursor-pointer hover:bg-indigo-100 transition">
+          Gerar com IA
+        </button>
+      </div>
+      <%= form.text_area :content, data: { "generate-description-target": "content" }, rows: 6, class: "block shadow-sm rounded-lg border border-gray-300 outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 px-4 py-3 w-full transition bg-gray-50 focus:bg-white", placeholder: "Descrição detalhada sobre o lugar..." %>
+    </div>
+
+    <div data-generate-description-target="modal"
+         data-action="click->generate-description#closeOnBackdrop"
+         class="confirm-modal-overlay fixed inset-0 z-50 items-center justify-center bg-black/60 p-4">
+      <div class="bg-white rounded-xl shadow-lg max-w-sm w-full p-6">
+        <h3 class="text-lg font-bold text-gray-900 mb-2">Gerar descrição com IA</h3>
+        <p class="text-sm text-gray-600 mb-6">
+          Gerar uma descrição para "<strong data-generate-description-target="modalName"></strong>"?
+          Isso substituirá o conteúdo atual do campo "Conteúdo (Sobre)".
+        </p>
+        <div class="flex justify-end gap-3">
+          <button type="button" data-action="generate-description#closeModal"
+                  class="rounded-lg py-2 px-4 bg-gray-100 text-gray-800 text-sm font-semibold cursor-pointer hover:bg-gray-200 transition">
+            Cancelar
+          </button>
+          <button type="button" data-action="generate-description#confirmGenerate"
+                  class="rounded-lg py-2 px-4 bg-indigo-600 text-white text-sm font-semibold cursor-pointer hover:bg-indigo-700 transition">
+            Gerar descrição
+          </button>
+        </div>
+      </div>
+    </div>
   </div>
 
   <div class="my-6">

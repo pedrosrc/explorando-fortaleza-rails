@@ -1,0 +1,10 @@
+.confirm-modal-overlay {
+  display: none;
+  opacity: 0;
+  transition: opacity 0.25s ease-in-out;
+}
+
+.confirm-modal-overlay.confirm-modal-visible {
+  display: flex;
+  opacity: 1;
+}
