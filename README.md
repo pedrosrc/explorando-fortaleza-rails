@@ -150,3 +150,9 @@ Run a single spec file:
 ```bash
 bundle exec rspec test/models/place_spec.rb
 ```
+
+---
+
+## 📚 Additional Documentation
+
+- [RubyLLM Integration](docs/ruby_llm.md) — how AI-generated place descriptions work, from the admin settings panel down to the `RubyLLM` API calls.
