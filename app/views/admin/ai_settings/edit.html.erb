@@ -16,18 +16,22 @@
         </div>
       <% end %>
 
-      <div class="my-6">
-        <%= form.label :provider, "Provedor ativo", class: "block font-semibold mb-2 text-gray-800" %>
-        <%= form.select :provider,
-              options_for_select(AiSetting::PROVIDERS.map { |p| [ AiSetting::PROVIDER_LABELS[p], p ] }, @ai_setting.provider),
-              { include_blank: "Selecione um provedor" },
-              class: "block shadow-sm rounded-lg border border-gray-300 outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 px-4 py-3 w-full transition bg-gray-50 focus:bg-white" %>
-      </div>
+      <div data-controller="model-picker" data-model-picker-models-by-provider-value="<%= @models_by_provider.to_json %>">
+        <div class="my-6">
+          <%= form.label :provider, "Provedor ativo", class: "block font-semibold mb-2 text-gray-800" %>
+          <%= form.select :provider,
+                options_for_select(AiSetting::PROVIDERS.map { |p| [ AiSetting::PROVIDER_LABELS[p], p ] }, @ai_setting.provider),
+                { include_blank: "Selecione um provedor" },
+                data: { "model-picker-target": "provider", action: "model-picker#refresh" },
+                class: "block shadow-sm rounded-lg border border-gray-300 outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 px-4 py-3 w-full transition bg-gray-50 focus:bg-white" %>
+        </div>
 
-      <div class="my-6">
-        <%= form.label :model, "Modelo", class: "block font-semibold mb-2 text-gray-800" %>
-        <%= form.text_field :model, class: "block shadow-sm rounded-lg border border-gray-300 outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 px-4 py-3 w-full transition bg-gray-50 focus:bg-white", placeholder: "ex: claude-sonnet-5, gpt-4o, gemini-2.0-flash, deepseek-chat" %>
-        <p class="text-sm text-gray-500 mt-2">Identificador do modelo a ser usado com o provedor selecionado.</p>
+        <div class="my-6">
+          <%= form.label :model, "Modelo", class: "block font-semibold mb-2 text-gray-800" %>
+          <%= form.text_field :model, list: "ai_setting_model_list", class: "block shadow-sm rounded-lg border border-gray-300 outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 px-4 py-3 w-full transition bg-gray-50 focus:bg-white", placeholder: "ex: gemini-3.1-flash-lite" %>
+          <datalist id="ai_setting_model_list" data-model-picker-target="modelList"></datalist>
+          <p class="text-sm text-gray-500 mt-2">Identificador do modelo a ser usado com o provedor selecionado. Selecione o provedor para ver os modelos suportados.</p>
+        </div>
       </div>
 
       <div class="border-t border-gray-100 my-8 pt-6">

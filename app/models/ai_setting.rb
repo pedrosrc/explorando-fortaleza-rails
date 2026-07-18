@@ -8,6 +8,7 @@ class AiSetting < ApplicationRecord
   encrypts :deepseek_api_key
 
   validates :provider, inclusion: { in: PROVIDERS }, allow_nil: true
+  validate :model_supported_by_provider
 
   after_commit :reconfigure_ruby_llm
   def self.current
@@ -18,7 +19,19 @@ class AiSetting < ApplicationRecord
     public_send("#{provider_name}_api_key")
   end
 
+  def self.models_for(provider_name)
+    RubyLLM.models.all.select { |m| m.provider == provider_name }.map(&:id).sort
+  end
+
   private
+
+  def model_supported_by_provider
+    return if model.blank? || provider.blank?
+
+    unless self.class.models_for(provider).include?(model)
+      errors.add(:model, "não é um modelo válido para o provedor #{PROVIDER_LABELS[provider]}")
+    end
+  end
 
   def reconfigure_ruby_llm
     RubyLlmConfigurator.call(self)

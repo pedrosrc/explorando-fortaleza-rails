@@ -16,7 +16,11 @@ Rails.application.routes.draw do
 
   namespace :admin do
     root "places#index"
-    resources :places
+    resources :places do
+      collection do
+        post :generate_description
+      end
+    end
     resources :suggestions, only: [ :index, :show, :destroy ]
     resource :ai_settings, only: [ :edit, :update ]
   end
