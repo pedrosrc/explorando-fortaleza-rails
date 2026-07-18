@@ -18,5 +18,6 @@ Rails.application.routes.draw do
     root "places#index"
     resources :places
     resources :suggestions, only: [ :index, :show, :destroy ]
+    resource :ai_settings, only: [ :edit, :update ]
   end
 end
