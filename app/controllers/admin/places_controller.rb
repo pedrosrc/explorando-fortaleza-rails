@@ -43,15 +43,29 @@ module Admin
       redirect_to admin_places_path, status: :see_other, notice: "Place removido com sucesso."
     end
 
+    def generate_description
+      name = params[:name].to_s.strip
+
+      if name.blank?
+        return render json: { error: "Informe o nome do lugar antes de gerar a descrição." }, status: :unprocessable_entity
+      end
+
+      setting = AiSetting.current
+      content = LocationDescriptionService.call(name, setting.model, setting.provider)
+      render json: { content: content }
+    rescue => e
+      Rails.logger.error("LocationDescriptionService failed: #{e.class} #{e.message}")
+      render json: { error: "Não foi possível gerar a descrição. Tente novamente." }, status: :unprocessable_entity
+    end
+
     private
+    def set_place
+      @place = Place.find(params[:id])
+    end
 
-      def set_place
-        @place = Place.find(params[:id])
-      end
-
-      def place_params
-        params.expect(place: [ :name, :description, :content, :address, :latitude, :longitude,
-        :cover_image, gallery_images: [], category_ids: [] ])
-      end
+    def place_params
+      params.expect(place: [ :name, :description, :content, :address, :latitude, :longitude,
+      :cover_image, gallery_images: [], category_ids: [] ])
+    end
   end
 end

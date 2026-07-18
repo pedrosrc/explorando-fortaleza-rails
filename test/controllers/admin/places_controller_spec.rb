@@ -55,5 +55,32 @@ RSpec.describe Admin::PlacesController, type: :request do
       }.to change(Place, :count).by(-1)
       expect(response).to redirect_to(admin_places_path)
     end
+
+    describe "POST /admin/places/generate_description" do
+      it "returns generated content for a valid name" do
+        allow(LocationDescriptionService).to receive(:call).with("Praia do Futuro", anything, anything)
+          .and_return("Texto gerado sobre a Praia do Futuro.")
+
+        post generate_description_admin_places_path, params: { name: "Praia do Futuro" }, as: :json
+
+        expect(response).to have_http_status(:success)
+        expect(JSON.parse(response.body)["content"]).to eq("Texto gerado sobre a Praia do Futuro.")
+      end
+
+      it "rejects a blank name" do
+        post generate_description_admin_places_path, params: { name: "" }, as: :json
+
+        expect(response).to have_http_status(:unprocessable_entity)
+      end
+
+      it "returns an error when generation fails" do
+        allow(LocationDescriptionService).to receive(:call).and_raise(StandardError, "boom")
+
+        post generate_description_admin_places_path, params: { name: "Praia do Futuro" }, as: :json
+
+        expect(response).to have_http_status(:unprocessable_entity)
+        expect(JSON.parse(response.body)["error"]).to be_present
+      end
+    end
   end
 end
