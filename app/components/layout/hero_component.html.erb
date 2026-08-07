@@ -8,6 +8,11 @@
       <%= @subtitle %>
     </p>
 
-    <%= render Utils::SearchInputComponent.new(url: @search_url) %>
+    <%= render Utils::SearchInputComponent.new(
+          url: @search_url,
+          value: @search_value,
+          category: @search_category,
+          turbo_frame: @search_turbo_frame
+        ) %>
   </div>
 </section>

@@ -1,9 +1,22 @@
 class PlacesController < ApplicationController
+  QUICK_FILTERS = [
+    { label: "Praias", slug: "praia" },
+    { label: "Restaurantes", slug: "restaurantes" },
+    { label: "Parques", slug: "natureza" },
+    { label: "Cultura", slug: "cultura-e-arte" }
+  ].freeze
+
   skip_before_action :require_authentication
   before_action :set_place, only: %i[ show ]
 
   def index
-    @places = Place.paginate(page: params[:page], per_page: 15)
+    @query = params[:query].to_s.strip
+    @category = Category.find_by(slug: params[:category])
+    @quick_filters = QUICK_FILTERS
+
+    @places = Place.search_by_term(@query)
+                   .by_category_slug(params[:category])
+                   .paginate(page: params[:page], per_page: 15)
     @suggestion = Suggestion.new
   end
 
