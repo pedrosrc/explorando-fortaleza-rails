@@ -1,30 +1,52 @@
 <% content_for :hero do %>
-  <%= render Layout::HeroComponent.new(search_url: places_path) %>
+  <%= render Layout::HeroComponent.new(
+        search_url: places_path,
+        search_value: @query,
+        search_category: @category&.slug,
+        search_turbo_frame: "results"
+      ) %>
 <% end %>
 <section class="w-full py-16 md:py-24">
   <div class="max-w-7xl mx-auto flex flex-col justify-center">
     <% if notice.present? %>
       <p class="py-2 px-3 bg-green-50 mb-5 text-green-500 font-medium rounded-lg inline-block" id="notice"><%= notice %></p>
     <% end %>
-    
-    <div class="flex flex-row items-center justify-between pb-8 border-b border-gray-100 mb-8">
-      <div>
-        <h1 class="font-bold text-3xl text-gray-900">Destaques da semana</h1>
-        <p class="text-gray-500 mt-2">Descubra os melhores pontos da cidade</p>
+
+    <%= turbo_frame_tag "results" do %>
+      <div class="flex flex-wrap gap-2 mb-8">
+        <% @quick_filters.each do |filter| %>
+          <% active = @category&.slug == filter[:slug] %>
+          <%= link_to filter[:label],
+                places_path(query: @query.presence, category: active ? nil : filter[:slug]),
+                data: { turbo_frame: "results", turbo_action: "advance" },
+                class: "px-4 py-2 rounded-full text-sm font-medium border transition-colors duration-150 #{active ? 'bg-teal text-white-pure border-teal' : 'bg-white-pure text-gray-dark border-gray-light hover:border-teal'}" %>
+        <% end %>
       </div>
-      
-      <div class="ef-pagination hidden md:block">
-        <%= will_paginate @places, container: false, previous_label: '🡸', next_label: '➔' %>
+
+      <div class="flex flex-row items-center justify-between pb-8 border-b border-gray-100 mb-8">
+        <div>
+          <h1 class="font-bold text-3xl text-gray-900"><%= places_index_title(@query, @category) %></h1>
+          <p class="text-gray-500 mt-2">Descubra os melhores pontos da cidade</p>
+        </div>
+
+        <div class="ef-pagination hidden md:block">
+          <%= will_paginate @places, container: false, previous_label: '🡸', next_label: '➔' %>
+        </div>
       </div>
-    </div>
-    <div id="places" class="w-full grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-      <% @places.each do |place| %>
-        <%= render Layout::PlaceCardComponent.new(place: place) %>
+
+      <% if @places.any? %>
+        <div id="places" class="w-full grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <% @places.each do |place| %>
+            <%= render Layout::PlaceCardComponent.new(place: place) %>
+          <% end %>
+        </div>
+        <div class="ef-pagination">
+          <%= will_paginate @places, container: false, previous_label: '🡸', next_label: '➔' %>
+        </div>
+      <% else %>
+        <p class="text-gray-500 py-12 text-center">Nenhum local encontrado.</p>
       <% end %>
-    </div>
-    <div class="ef-pagination">
-      <%= will_paginate @places, container: false, previous_label: '🡸', next_label: '➔' %>
-    </div>
+    <% end %>
   </div>
 </section>
 

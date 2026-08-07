@@ -6,6 +6,28 @@ RSpec.describe PlacesController, type: :request do
       get places_path
       expect(response).to have_http_status(:success)
     end
+
+    it "filters by search term" do
+      match = Place.create!(name: "Praia do Futuro")
+      other = Place.create!(name: "Mercado Central")
+
+      get places_path(query: "Futuro")
+
+      expect(response.body).to include(match.name)
+      expect(response.body).not_to include(other.name)
+    end
+
+    it "filters by category" do
+      category = Category.create!(name: "Praia", slug: "praia")
+      match = Place.create!(name: "Praia do Futuro")
+      match.categories << category
+      other = Place.create!(name: "Mercado Central")
+
+      get places_path(category: "praia")
+
+      expect(response.body).to include(match.name)
+      expect(response.body).not_to include(other.name)
+    end
   end
 
   describe "GET /places/:id" do
