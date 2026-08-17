@@ -17,5 +17,11 @@ module Layout
       @search_category = search_category
       @search_turbo_frame = search_turbo_frame
     end
+
+    def highlighted_title
+      return @title unless @title.include?("Fortaleza")
+
+      @title.sub("Fortaleza", content_tag(:span, "Fortaleza", class: "text-teal")).html_safe
+    end
   end
 end

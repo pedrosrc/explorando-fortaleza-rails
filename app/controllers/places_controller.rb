@@ -1,9 +1,9 @@
 class PlacesController < ApplicationController
   QUICK_FILTERS = [
-    { label: "Praias", slug: "praia" },
-    { label: "Restaurantes", slug: "restaurantes" },
-    { label: "Parques", slug: "natureza" },
-    { label: "Cultura", slug: "cultura-e-arte" }
+    { label: "Praias", slug: "praia", icon: :beach },
+    { label: "Restaurantes", slug: "restaurantes", icon: :restaurant },
+    { label: "Parques", slug: "natureza", icon: :leaf },
+    { label: "Cultura", slug: "cultura-e-arte", icon: :theater }
   ].freeze
 
   skip_before_action :require_authentication

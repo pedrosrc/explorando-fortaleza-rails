@@ -40,8 +40,10 @@
 
     <%= yield :hero if content_for?(:hero) %>
 
-    <main class="flex flex-col mx-auto w-full mb-8 grow <%= content_for?(:hero) ? 'mt-8' : 'mt-10' %>">
+    <main class="flex flex-col mx-auto w-full grow <%= content_for?(:hero) ? 'mt-8' : 'mt-10 mb-8' %>">
       <%= yield %>
     </main>
+
+    <%= render Layout::FooterComponent.new %>
   </body>
 </html>
