@@ -11,13 +11,19 @@
   <% end %>
 
   <div class="my-6">
-    <%= form.label :cover_image, "Imagem de Capa (Principal)" %>
-    <%= form.file_field :cover_image, accept: 'image/png,image/gif,image/jpeg,image/webp' %>
+    <%= form.label :cover_image, "Imagem de Capa (Principal)", class: "block font-semibold mb-2 text-gray-800" %>
+    <%= form.file_field :cover_image, accept: 'image/png,image/gif,image/jpeg,image/webp',
+          class: "block w-full text-sm text-gray-600 shadow-sm rounded-lg border border-gray-300 bg-gray-50 transition
+                   file:cursor-pointer file:mr-4 file:py-3 file:px-4 file:rounded-l-lg file:rounded-r-none file:border-0
+                   file:bg-indigo-50 file:text-indigo-700 file:font-semibold file:text-sm hover:file:bg-indigo-100" %>
   </div>
 
   <div class="my-6">
-    <%= form.label :gallery_images, "Galeria de Imagens (Selecione várias)" %>
-    <%= form.file_field :gallery_images, multiple: true, accept: 'image/png,image/gif,image/jpeg,image/webp' %>
+    <%= form.label :gallery_images, "Galeria de Imagens (Selecione várias)", class: "block font-semibold mb-2 text-gray-800" %>
+    <%= form.file_field :gallery_images, multiple: true, accept: 'image/png,image/gif,image/jpeg,image/webp',
+          class: "block w-full text-sm text-gray-600 shadow-sm rounded-lg border border-gray-300 bg-gray-50 transition
+                   file:cursor-pointer file:mr-4 file:py-3 file:px-4 file:rounded-l-lg file:rounded-r-none file:border-0
+                   file:bg-indigo-50 file:text-indigo-700 file:font-semibold file:text-sm hover:file:bg-indigo-100" %>
   </div>
 
   <div data-controller="generate-description" data-generate-description-url-value="<%= generate_description_admin_places_path %>">

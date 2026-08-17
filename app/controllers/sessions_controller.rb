@@ -8,7 +8,7 @@ class SessionsController < ApplicationController
   def create
     if user = User.authenticate_by(params.permit(:email, :password))
       start_new_session_for user
-      redirect_to root_path
+      redirect_to admin_root_path
     else
       redirect_to new_session_path, alert: "E-mail ou senha inválidos."
     end

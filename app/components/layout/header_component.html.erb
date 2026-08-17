@@ -9,8 +9,8 @@
     aria-hidden="true">
   </div>
 
-  <div class="max-w-7xl mx-auto px-4 sm:px-6">
-    <div class="flex items-center justify-between h-16 w-full">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-20 w-full">
 
       <%= link_to root_path, class: "flex items-center gap-2 shrink-0 z-50 relative" do %>
         <%= image_tag "favicon.png", alt: "Explorando Fortaleza", class: "h-8 w-8 object-contain" %>
@@ -22,11 +22,12 @@
 
       <nav class="hidden md:flex items-center gap-8" aria-label="Navegação principal">
 
-        <%= link_to "Sugerir Local",
-              root_path(anchor: "sugerir"),
-              class: "inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-teal text-white-pure
+        <%= link_to "Local Aleatório",
+              random_places_path,
+              data: { turbo_frame: "_top" },
+              class: "inline-flex items-center gap-2 px-6 py-2 rounded-full bg-teal text-white-pure
                        text-sm font-semibold hover:opacity-90 active:scale-95
-                       transition-all duration-200 shadow-sm" %>
+                       transition-all duration-200 shadow-lg shadow-teal/20" %>
       </nav>
 
       <button
@@ -74,12 +75,12 @@
 
     <nav class="px-6 py-6 flex flex-col gap-2">
 
-      <%= link_to "Sugerir Local",
-              root_path(anchor: "sugerir"),
-            class: "flex items-center justify-center gap-2 mt-2 px-4 py-3 rounded-xl
+      <%= link_to "Local Aleatório",
+              random_places_path,
+            class: "flex items-center justify-center gap-2 mt-2 px-4 py-3 rounded-full
                      bg-teal text-white-pure text-sm font-semibold
-                     hover:opacity-90 active:scale-[0.98] transition-all duration-200 shadow-sm",
-            data: { action: "click->mobile-menu#closeOnLink" } %>
+                     hover:opacity-90 active:scale-[0.98] transition-all duration-200 shadow-lg shadow-teal/20",
+            data: { action: "click->mobile-menu#closeOnLink", turbo_frame: "_top" } %>
 
     </nav>
   </div>

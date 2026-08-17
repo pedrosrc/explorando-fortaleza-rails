@@ -2,7 +2,7 @@
 
 module Utils
   class SearchInputComponent < ViewComponent::Base
-    def initialize(url:, placeholder: "Buscar praias, restaurantes, cultura...", value: nil, name: "q", category: nil, turbo_frame: nil)
+    def initialize(url:, placeholder: "Buscar praias, restaurantes, cultura...", value: nil, name: "query", category: nil, turbo_frame: nil)
       @url = url
       @placeholder = placeholder
       @value = value
